@@ -1,0 +1,1127 @@
+/* -----------------------------------------------------------------------------------
+ * Enhanced Liquid Glass Blue Palette
+ * Poppins (UI/Headings) & Lora (Content)
+ * ----------------------------------------------------------------------------------- */
+:root {
+  --bg: #eaf4fb;
+  /* soft gradient base */
+  --card: rgba(255, 255, 255, 0.75);
+  /* Slightly more opaque base card */
+  --accent: #0f67a1;
+  /* deep blue */
+  --accent-2: #4aa3d8;
+  /* vibrant lighter blue */
+  --muted: #6e8496;
+  /* blueish grey for secondary text */
+  --text-primary: #042033;
+  /* very dark blue text */
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.9);
+  /* Stronger header glass */
+  --blur: 14px;
+  /* Slightly stronger blur effect */
+  --radius: 14px;
+  --sidebar-width: 280px;
+  --header-height: 68px;
+  --content-gutter: 20px;
+  --content-gutter-right: 20px; /* mirror the left gutter for centered content */
+}
+
+
+* {
+  box-sizing: border-box
+}
+
+.body-bg {
+  /* kept for backward compatibility; prefer using <body> */
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg), #dff0fb);
+  color: #062028
+}
+
+/* Apply primary fonts to the page body so they load reliably */
+body {
+  /* System-first font stack per user request */
+  font-family: medium-content-sans-serif-font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+html,
+body {
+  height: 100%
+}
+
+body {
+  /* MANDATORY: Setup for sticky footer */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0
+}
+/* Prevent horizontal scroll when content is translated for sidebar */
+body {
+  overflow-x: hidden;
+}
+
+.container {
+  /* Full-bleed main container: fit the viewport, no outer margin/padding */
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  /* Allows main content to fill available space */
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border-radius: var(--radius);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+  backdrop-filter: blur(var(--blur));
+  box-shadow: 0 6px 20px rgba(10, 40, 70, 0.08);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  z-index: 3000;
+  border-radius: var(--radius);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.header .inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  /* keep small inner padding; overall centering is handled by max-width/margin */
+  padding: 0 18px;
+  height: 100%;
+  box-sizing: border-box;
+}
+/* Larger gap between header content items */
+.header .inner { gap: 50px; }
+
+/* hamburger placed at left edge of viewport */
+.sidebar-toggle-outer {
+  position: absolute;
+  /* Toggle icon anchored to the LEFT edge */
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 2100;
+  transition: color 0.2s ease;
+}
+.sidebar-toggle-outer:hover {
+  color: var(--accent-2);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px
+}
+
+/* Nudge the brand (logo + title) slightly to the right to clear the toggle icon.
+   Use a minimum left offset so the gap between the hamburger and brand is fixed
+   on smaller screens as well. The value 56px approximates the toggle area width
+   (left offset + padding + icon). Using max() keeps desktop gutter behavior.
+*/
+.header .inner .brand {
+  /* reduced minimum gap so brand sits closer to the hamburger on small screens */
+  margin-left: max(var(--content-gutter), 40px);
+}
+
+.brand .logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-block
+}
+
+.brand .logo .logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 6px 20px rgba(10, 60, 120, 0.12), inset 0 -6px 18px rgba(255, 255, 255, 0.06)
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px
+}
+
+.nav a {
+  color: var(--accent);
+  text-decoration: none;
+  margin-left: 16px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+.nav a:hover {
+  color: var(--accent-2);
+}
+
+/* Search input styling: larger and wider with search icon */
+.nav-search { display: block; flex: 1 1 auto; min-width: 220px; margin: 0 calc(var(--content-gutter)); }
+.nav-search-input {
+  width: 100%;
+  padding: 10px 12px 10px 40px;
+  border-radius: 999px;
+  height: 44px;
+  font-size: 15px;
+  background-color: rgba(255,255,255,0.95);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230f67a1'%3E%3Cpath d='M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 12px center;
+  background-size: 18px 18px;
+  border: 1px solid rgba(11,36,54,0.08);
+  box-sizing: border-box;
+}
+.nav-search-input:focus { box-shadow: 0 0 0 3px rgba(74,163,216,0.12); outline: none; }
+
+/* Prevent overflow: make core blocks respect container width */
+.header, .header .inner, .brand, .nav, .nav-search, .nav-actions, .card, .comments, .post-content {
+  box-sizing: border-box;
+  max-width: 100%;
+  width: 100%;
+}
+
+/* Right-align write story and logout/login actions */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative; /* allow absolute positioning of actions */
+}
+.nav > form { order: 1; }
+.nav .nav-actions { order: 3; position: static; margin-left: auto; display: flex; gap: 12px; align-items: center; justify-content: flex-end; padding-right: var(--content-gutter); }
+.nav .nav-actions > * { margin-left: 8px; }
+/* Ensure actions don't overflow on very small screens */
+@media(max-width:700px) {
+  .nav .nav-actions { position: static; margin-left: auto; }
+  .nav-search-input { width: 200px; }
+}
+.nav .write-story { margin: 0 12px 0 0; }
+.nav .auth-link { margin-left: 6px; margin-right: 12px; }
+
+/* hide header nav links on small screens and keep brand + hamburger visible */
+@media(max-width:900px) {
+  .nav a:not(:last-child) {
+    display: none
+  }
+}
+
+/* Desktop: ensure header action buttons (write, login/logout/register) stay on one line with their icons */
+@media (min-width: 901px) {
+  .nav .nav-actions {
+    white-space: nowrap; /* prevent wrapping of items */
+  }
+  .nav .nav-actions > * {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0; /* avoid shrinking that could force wrap */
+  }
+  /* Auth links use inline-flex so icon+label are single-line */
+  .auth-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+}
+
+/* Sidebar search: only visible inside sidebar on small screens */
+.sidebar-search { display: none; }
+@media (max-width: 640px) {
+  .sidebar-search { display: block; }
+  .sidebar-search .input { width: 100%; padding: 10px; border-radius: 12px; }
+}
+
+.card {
+  background: linear-gradient(180deg, var(--card), rgba(255, 255, 255, 0.65));
+  /* Increased border-radius for smoother edges */
+  border-radius: 20px;
+  padding: 24px;
+  margin-top: 24px;
+  box-shadow: 0 12px 40px rgba(6, 24, 40, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: transform .3s ease-out, box-shadow .3s ease-out;
+}
+
+/* Center content boxes so left and right gutters are equal */
+/* Cards should be narrower and centered — cap at 500px */
+  .card {
+  max-width: 900px;
+  width: 100%;
+  /* center cards */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* On small screens, restore symmetric gutters so cards don't hug the edge */
+@media (max-width: 640px) {
+  .card {
+    margin-left: var(--content-gutter);
+    margin-right: var(--content-gutter);
+  }
+}
+
+/* Make comments responsive: on small screens use gutters like cards */
+@media (max-width: 640px) {
+  .comments {
+    margin-left: var(--content-gutter);
+    margin-right: var(--content-gutter);
+    max-width: none;
+    width: calc(100% - (var(--content-gutter) * 2));
+  }
+}
+
+/* Other content types keep responsive calc-based width */
+.comments,
+.post,
+.stories,
+.article,
+.single-post {
+  /* Center content boxes under the header and mirror left/right gutters */
+  max-width: none;
+  width: calc(100% - (var(--content-gutter) * 2));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Footer inner should use same gutters so page feels balanced */
+.site-footer .inner {
+  width: calc(100% - (var(--content-gutter) * 2));
+  margin-left: auto;
+  margin-right: auto;
+  max-width: none;
+}
+
+/* When comments immediately follow a card (the article), visually connect them */
+.card + .comments {
+  margin-top: 0;
+  /* remove gap between article card and comments */
+}
+
+/* Use the same glass/card style for comments and seamlessly connect them to the card */
+.card {
+  /* Only round the top corners for seamless look */
+  border-bottom-left-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+  margin-bottom: 0; /* Important for seamless look */
+}
+
+.comments {
+  /* Match the visual width of .card (post) so comments line up perfectly */
+  width: 100%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+
+  background: linear-gradient(180deg, var(--card), rgba(255, 255, 255, 0.65));
+  /* Increased border-radius for smoother edges on the bottom */
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  padding: 24px;
+  margin-top: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  /* Inherit shadow and border bottom radius from the card */
+  box-shadow: 0 12px 40px rgba(6, 24, 40, 0.08);
+}
+
+/* subtle glass card hover */
+.card:hover {
+  transform: translateY(-6px);
+  transition: all .18s ease;
+  box-shadow: 0 16px 50px rgba(6, 24, 40, 0.15);
+}
+
+.post-title {
+  font-size: 26px;
+  margin: 0;
+  color: #042033
+}
+
+.post-meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px
+}
+
+.post-excerpt {
+  color: #173e57;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+.actions {
+  margin-top: 16px
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  /* Increased border-radius for smoother buttons */
+  border-radius: 16px;
+  background: linear-gradient(45deg, var(--accent), var(--accent-2));
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(10, 60, 120, 0.2);
+  font-weight: 600;
+  transition: all .2s ease;
+}
+/* Button Hover Enhancement */
+.btn:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 10px 25px rgba(10, 60, 120, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(15, 103, 161, 0.2);
+  box-shadow: none;
+  transition: all .2s ease;
+}
+.btn.ghost:hover {
+  background: rgba(15, 103, 161, 0.05);
+  border-color: var(--accent);
+  box-shadow: none;
+  transform: none;
+}
+
+.btn.small {
+  padding: 8px 12px;
+  font-size: 14px
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px
+}
+
+.input,
+textarea {
+  padding: 14px;
+  /* Increased border-radius for smoother inputs */
+  border-radius: 16px;
+  border: 1px solid rgba(11, 36, 54, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px rgba(74, 163, 216, 0.15);
+}
+
+
+.footer {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--muted)
+}
+
+.post-content img {
+  max-width: 740px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 24px auto;
+  /* Increased border-radius for smoother images */
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(10, 40, 70, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.post-title {
+  /* Poppins for main heading */
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.post-content {
+  /* Use global UI font to match site body text */
+  font-family: inherit;
+  color: #042033;
+  line-height: 1.7;
+  font-weight: 400;
+}
+.post-content p {
+  font-size: 18px;
+  margin: 16px 0
+}
+.post-content h2 {
+  /* Poppins for subheadings */
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  margin-top: 30px;
+  border-left: 4px solid var(--accent);
+  padding-left: 12px;
+}
+.post-content blockquote {
+  border-left: 4px solid var(--accent-2);
+  padding: 12px 16px;
+  color: #0b3e58;
+  background: linear-gradient(90deg, rgba(74, 163, 216, 0.05), transparent);
+  border-radius: 8px;
+  margin: 20px 0;
+  font-style: italic;
+}
+.post-content pre,
+.post-content code {
+  background: rgba(6, 24, 40, 0.04);
+  padding: 10px;
+  border-radius: 8px;
+  overflow: auto;
+  font-family: 'Roboto Mono', monospace, Arial;
+}
+
+/* Comments use primary UI font (Poppins) */
+.comments {
+  font-family: 'Poppins', sans-serif;
+  color: #042033;
+  line-height: 1.6;
+}
+.comments h3 {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+.comment {
+  padding: 15px 0;
+  border-top: 1px solid rgba(10, 40, 70, 0.06)
+}
+.comment:first-of-type {
+  border-top: none
+}
+.comment-meta {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.comment-body {
+  font-size: 15px;
+  margin-top: 6px;
+  color: #173e57
+}
+
+/* Slightly enhance the comment form */
+#comment-content {
+  min-height: 100px;
+  resize: vertical
+}
+
+#comment-form .btn {
+  margin-top: 12px
+}
+
+/* footer wrapper (visual styling moved to inner element) */
+.site-footer {
+  /* structural wrapper: show a thin separator line only (no box) */
+  background: transparent;
+  /* slightly stronger hairline so separation is clearly visible */
+  border-top: 1px solid rgba(6, 24, 40, 0.08);
+  z-index: 1000;
+  position: relative;
+  margin-top: auto;
+  padding: 0;
+}
+
+/* Explicit visible separator line placed above the footer (stronger and always visible)
+   using a pseudo element so it sits above content inside the footer. */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  /* move the separator down so there's visible space above it */
+  top: 16px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(6,24,40,0.12);
+  pointer-events: none;
+  z-index: 1010;
+}
+
+.site-footer {
+  /* Minimal outer wrapper: keep structure (push to page end) but remove visual chrome
+     so only the inner footer container (card) is visible */
+  background: transparent;
+  border-top: none;
+  z-index: 1000;
+  position: relative;
+  /* Push to page end when using body flex layout */
+  margin-top: auto;
+  padding: 0;
+}
+
+.site-footer .inner {
+  /* Centered, constrained footer card: slightly wider but not full-bleed */
+  width: calc(100% - (var(--content-gutter) * 2));
+  max-width: 1400px; /* make footer wider on large screens */
+  margin: 0 auto; /* sit flush with page end */
+  padding: 20px 32px; /* increased vertical breathing room: 20px top/bottom, wider horizontal padding */
+  padding-top: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* center content horizontally */
+  gap: 18px;
+  box-sizing: border-box;
+  /* ensure inner content stays below the separator line */
+  position: relative;
+  z-index: 1000;
+  /* remove box chrome so footer shows only a thin separator line */
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: var(--radius);
+  box-shadow: none;
+  border: none;
+}
+
+/* Footer inner is full-bleed; content is padded by gutters for alignment */
+
+@media (max-width: 640px) {
+  .site-footer .inner {
+    width: calc(100% - (var(--content-gutter) * 2));
+    margin: 0 auto;
+    padding-left: var(--content-gutter);
+    padding-right: var(--content-gutter);
+  }
+}
+
+/* Keep comfortable gutters on small screens */
+@media (max-width: 640px) {
+  .site-footer .inner {
+    max-width: none;
+    width: calc(100% - (var(--content-gutter) * 2));
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--content-gutter);
+    padding-right: var(--content-gutter);
+  }
+}
+
+.site-footer .links {
+  display: flex;
+  gap: 36px; /* larger gap to make spacing equal and noticeable */
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.site-footer a {
+  color: var(--muted);
+  text-decoration: none;
+  /* Reduced font size for footer links/page numbers */
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+.site-footer a:hover {
+  color: var(--accent);
+}
+
+.site-footer .brand {
+  font-weight: 700;
+  color: var(--accent);
+  /* Reduced font size for consistency */
+  font-size: 13px;
+}
+
+/* Accessibility: visible focus styles for keyboard users */
+.sidebar-toggle-outer:focus-visible,
+.btn:focus-visible,
+.sidebar-nav a:focus-visible {
+  outline: 3px solid rgba(74, 163, 216, 0.18);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Global corner softening: apply radius to container and key elements (preserve .card + .comments connection) */
+.container {
+  border-radius: var(--radius);
+}
+
+.header,
+.site-footer,
+.input,
+textarea,
+.btn,
+.post-content img {
+  border-radius: var(--radius);
+}
+
+/* Sidebar rounding */
+#site-sidebar.site-sidebar {
+  /* Left side sharp, right side curved */
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+}
+
+.post-content img {
+  border-radius: calc(var(--radius) - 2px);
+}
+
+/* Ensure pagination/page-number selectors are smaller */
+.site-footer .links a,
+.site-footer .page-number,
+.pagination a {
+  font-size: 12px;
+}
+
+/* Sidebar: HIDDEN state (Default) - placed directly under the header (no white gap) */
+#site-sidebar.site-sidebar {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  height: calc(100vh - var(--header-height));
+  width: var(--sidebar-width);
+  background: linear-gradient(180deg, var(--glass-strong), rgba(255, 255, 255, 0.95));
+  backdrop-filter: blur(var(--blur));
+  box-shadow: 8px 0 30px rgba(10, 40, 70, 0.1);
+  /* Slide off-screen exactly by the sidebar width (keeps no extra white space) */
+  transform: translateX(calc(-1 * var(--sidebar-width)));
+  visibility: hidden;
+  /* Smooth transition with visibility delay when closing */
+  transition: transform .35s cubic-bezier(0.19, 1, 0.22, 1), visibility 0s linear .35s;
+  overflow: auto;
+  pointer-events: none;
+  z-index: 2500;
+  padding: 16px;
+}
+
+/* Sidebar: OPEN state */
+#site-sidebar.site-sidebar.open {
+  /* When open, transform is reset to 0, pulling it back from the left edge */
+  transform: translateX(0);
+  /* Make it visible immediately when opening */
+  visibility: visible;
+  transition: transform .35s cubic-bezier(0.19, 1, 0.22, 1);
+  pointer-events: auto;
+}
+
+/* Other style groups remain below */
+
+.sidebar-overlay {
+  position: fixed;
+  left: 0;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 2400;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+
+.sidebar-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: calc(100vh - 160px);
+  overflow: auto;
+  padding-right: 6px;
+}
+
+.sidebar-nav a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(11, 36, 54, 0.05);
+  transition: color 0.2s ease;
+}
+
+.sidebar-nav a:hover {
+  color: var(--accent);
+}
+
+/* hide sidebar nav links until open: slide & fade like Medium */
+.sidebar-nav .sidebar-link {
+  opacity: 0;
+  /* Slide from the left now (12px) */
+  transform: translateX(-12px);
+  transition: opacity .2s ease, transform .22s ease;
+  pointer-events: none
+}
+
+#site-sidebar.open .sidebar-nav .sidebar-link {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto
+}
+
+#site-sidebar.open .sidebar-nav .sidebar-link:nth-child(1) {
+  transition-delay: 0.04s
+}
+
+#site-sidebar.open .sidebar-nav .sidebar-link:nth-child(2) {
+  transition-delay: 0.08s
+}
+
+#site-sidebar.open .sidebar-nav .sidebar-link:nth-child(3) {
+  transition-delay: 0.12s
+}
+
+#site-sidebar.open .sidebar-nav .sidebar-link:nth-child(4) {
+  transition-delay: 0.16s
+}
+
+#site-sidebar.open .sidebar-nav .sidebar-link:nth-child(5) {
+  transition-delay: 0.20s
+}
+
+/* logo used inside sidebar */
+.sidebar-brand {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(11, 36, 54, 0.1);
+}
+
+.sidebar-brand .logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden
+}
+
+.sidebar-brand .logo .logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%
+}
+
+/* Editor styles */
+.editor-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px
+}
+
+.editor-toolbar .tool {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(10, 60, 120, 0.1);
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--accent);
+  transition: all 0.2s ease;
+}
+.editor-toolbar .tool:hover {
+  background: var(--accent-2);
+  color: #fff;
+  border-color: var(--accent-2);
+}
+
+
+.editor {
+  min-height: 260px;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 8px;
+  border: 1px solid rgba(11, 36, 54, 0.1);
+  background: rgba(255, 255, 255, 0.85)
+}
+
+.editor:focus {
+  outline: 2px solid rgba(15, 103, 161, 0.2)
+}
+
+/* responsive */
+@media(max-width:800px) {
+  .container {
+    padding: 0;
+    width: 100%;
+    margin: 0;
+  }
+
+  .header .inner {
+    /* Adjusted padding for smaller screens (56px on the left for toggle space) */
+    padding: 14px 18px 14px 56px;
+  }
+
+  .brand .logo {
+    width: 44px;
+    height: 44px
+  }
+
+  .title {
+    font-size: 18px
+  }
+}
+
+
+/* page-ready entrance */
+.container {
+  opacity: 1;
+  /* reserve space for the fixed header; no extra bottom space so footer sits flush */
+  padding-top: var(--header-height);
+  /* add bottom padding so there's visible space BETWEEN content and the footer separator */
+  padding-bottom: 24px;
+  /* center the main flow; use gutters for left/right spacing */
+  margin: 0 auto;
+  padding-left: var(--content-gutter);
+  padding-right: var(--content-gutter-right, var(--content-gutter));
+}
+
+.container.page-ready {
+  opacity: 1;
+}
+
+/* If JavaScript is unavailable or the typing overlay isn't triggered, ensure the container remains visible */
+.no-js .container {
+  opacity: 1;
+}
+
+/* When the sidebar is open, push page content further right by the sidebar width to avoid overlay */
+/* When sidebar opens we use overlay behavior (no content push) */
+body.sidebar-open .container,
+body.sidebar-open .container.page-ready,
+body.sidebar-open .no-js .container {
+  /* keep centered; sidebar overlays the content */
+  margin: 0 auto;
+}
+
+/* Comments */
+.comment {
+  border-bottom: 1px solid rgba(10, 40, 70, 0.06);
+  padding: 15px 0
+}
+.comment:last-of-type { border-bottom: none; }
+.comment-meta {
+  font-size: 14px;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.comment-body {
+  white-space: pre-wrap;
+  color: #16394b
+}
+.comment .muted {
+  font-size: 13px;
+  color: var(--muted)
+}
+.comment-form .input,
+.comments textarea.input {
+  width: 100%
+}
+
+/* Profile avatar styles */
+.profile-hero {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom: 18px;
+}
+.profile-avatar {
+  width:112px;
+  height:112px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+  box-shadow: 0 10px 30px rgba(6,24,40,0.08);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  cursor: pointer;
+}
+.profile-avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+.profile-avatar .edit-overlay {
+  position:absolute; right:6px; bottom:6px; background:rgba(0,0,0,0.6); color:#fff; border-radius:10px; padding:6px 8px; cursor:pointer; font-size:13px;
+}
+.profile-name { font-size:18px; font-weight:700; }
+
+/* Small circular avatar used next to usernames across the site */
+.avatar-sm{ display:inline-block; vertical-align:middle; border-radius:50%; object-fit:cover; margin-right:8px; }
+/* reduced site-wide small avatar size */
+.avatar-sm{ width:24px; height:24px; }
+.comment .avatar-sm{ width:20px; height:20px; margin-right:6px; }
+/* medium avatar used in the stats header and other slightly larger spots */
+.avatar-md{ display:inline-block; vertical-align:middle; border-radius:50%; object-fit:cover; margin-right:10px; width:48px; height:48px; }
+
+/* Social icon sizing inside small buttons */
+.btn.small svg, .btn.ghost.small svg {
+  /* Use relative sizing so the SVG scales with the button font-size and never looks odd */
+  width: 1em;
+  height: 1em;
+  /* small breathing space between icon and label using relative unit */
+  margin-right: 0.5em;
+  vertical-align: -0.05em; /* visually centers the glyph with text */
+  fill: currentColor;
+  display: inline-block;
+}
+.btn.small .social-label,
+.btn.ghost.small .social-label {
+  /* inherit the button font-size so text and icon scale together */
+  font-size: inherit;
+  line-height: 1;
+}
+
+/* Ensure small buttons use a predictable font-size/line-height so em-based icons match */
+.btn.small {
+  font-size: 14px; /* explicit baseline for small buttons */
+  line-height: 1.1;
+}
+
+/* Stats grid: show individual metrics as cards */
+.stats-grid {
+  display: flex;
+  gap: 18px;
+  margin-top: 16px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.stat-card {
+  flex: 1 1 220px; /* grow, but don't get smaller than 220px */
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.stat-card .value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.stat-card .label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .stats-grid { flex-direction: column; gap: 12px; }
+}
+.contact .input, .card form .input, .card textarea.input { width: 100%; }
+.card textarea.input { min-height: 140px; }
+
+/* ======================================================================
+   Responsive tweaks: mobile-first adjustments for phones and small tablets
+   - keep layout consistent, reduce paddings, scale avatars & type
+   - targets: header, nav, cards, avatars, buttons, forms, footer
+   ====================================================================== */
+
+@media (max-width: 900px) {
+  :root { --sidebar-width: 220px; --header-height: 64px; }
+  .header .inner { gap: 18px; padding: 0 12px; }
+  .brand .logo { width: 44px; height: 44px; }
+  .title { font-size: 18px; }
+  .nav-search { min-width: 140px; }
+  .card { padding: 18px; max-width: 760px; }
+  .post-title { font-size: 24px; }
+  .profile-avatar { width: 96px; height: 96px; }
+  .avatar-sm { width: 20px; height: 20px; }
+  .avatar-md { width: 40px; height: 40px; }
+  .btn { padding: 10px 14px; }
+}
+
+@media (max-width: 640px) {
+  :root { --content-gutter: 14px; --sidebar-width: 100%; --header-height: 60px; }
+  /* Header compacting */
+  .header { height: var(--header-height); }
+  .header .inner { padding: 0 12px; gap: 12px; }
+  .brand .logo { width: 40px; height: 40px; }
+  .title { font-size: 16px; }
+
+  /* Hide the full search on small screens (sidebar contains navigation) */
+  .nav-search { display: none; }
+  /* Hide extra nav links (already partially hidden via 900px rule) */
+  .nav a { display: none; }
+
+  /* Cards become full-bleed within gutters */
+  .card {
+    max-width: calc(100% - (var(--content-gutter) * 2));
+    margin-left: var(--content-gutter);
+    margin-right: var(--content-gutter);
+    padding: 16px;
+  }
+
+  /* Actions stack vertically to be tappable */
+  .actions { display: flex; flex-direction: column; gap: 8px; }
+  .actions .btn { width: 100%; }
+  .actions form { width: 100%; }
+
+  /* Profile hero stacks for small screens */
+  .profile-hero { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .profile-avatar { width: 96px; height: 96px; }
+
+  /* Text & meta sizing */
+  .post-title { font-size: 20px; }
+  .post-meta, .comment-meta { font-size: 13px; }
+
+  /* Avatars */
+  .avatar-sm { width: 18px; height: 18px; }
+  .comment .avatar-sm { width: 16px; height: 16px; }
+
+  /* Footer compress */
+  /* Increase top padding slightly on small screens for more breathing room */
+  .site-footer .inner { padding: 24px 16px 12px; flex-direction: column; gap: 8px; align-items: center; }
+
+  /* Smaller buttons */
+  .btn.small { font-size: 13px; padding: 8px 10px; }
+
+  /* Forms and inputs: make them easier to tap */
+  .contact .input, .card form .input, .card textarea.input { width: 100%; }
+  .card textarea.input { min-height: 120px; }
+}
+
+@media (max-width: 420px) {
+  :root { --content-gutter: 12px; }
+  .title { font-size: 15px; }
+  .brand .logo { width: 36px; height: 36px; }
+  .post-title { font-size: 18px; }
+  .muted { font-size: 12px; }
+  .btn { padding: 10px 12px; }
+  .btn.small { padding: 8px 10px; font-size: 13px; }
+  .profile-avatar { width: 88px; height: 88px; }
+  .card { padding: 12px; }
+}
+
+/* Ensure images and embedded media never overflow on any screen */
+.post-content img, .post-content iframe, .post-content video { max-width: 100%; height: auto; }
